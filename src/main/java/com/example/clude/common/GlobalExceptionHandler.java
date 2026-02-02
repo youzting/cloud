@@ -1,5 +1,6 @@
 package com.example.clude.common;
 
+import com.example.clude.s3.exception.FileUploadException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
 import org.springframework.http.HttpStatus;
@@ -25,5 +26,11 @@ public class GlobalExceptionHandler {
         log.error("[API - ERROR] Unexpected error", e);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(Map.of("code", "INTERNAL_ERROR", "message", "서버 오류"));
+    }
+    @ExceptionHandler(FileUploadException.class)
+    public ResponseEntity<String> handleFileUploadException(FileUploadException e) {
+        return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body("파일 업로드 중 오류가 발생했습니다.");
     }
 }
